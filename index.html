@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course 365 v1.5 - Learning with unlimited!</title>
+  
+  <!-- Nhúng các thư viện BS4 & jQuery, awesome font -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  
+  <!-- Các file css và js tự định nghĩa thêm -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+<body>
+    <!-- 1. Header - Navbar menu -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top border-bottom">
+    <a class="navbar-brand" href="#">
+        <img src="images/Ionic_logo.png" alt="Logo" style="height: 30px;">
+    </a>
+    
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown"
+        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav mr-auto">
+            <li class="nav-item active">
+                <a class="nav-link" href="#">Home <span class="sr-only">(current)</span></a>
+            </li>
+            
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button"
+                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    Browse Courses
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                    <a class="dropdown-item" href="#">Web Development</a>
+                    <a class="dropdown-item" href="#">Mobile App</a>
+                    <a class="dropdown-item" href="#">Desktop App</a>
+                </div>
+            </li>
+            
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownAbout" role="button"
+                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    About Us
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdownAbout">
+                    <a class="dropdown-item" href="#">Vision & Mission</a>
+                    <a class="dropdown-item" href="#">Team</a>
+                    <a class="dropdown-item" href="#">Contact Us</a>
+                </div>
+            </li>
+        </ul>
+        
+        <form class="form-inline my-2 my-lg-0">
+            <input class="form-control mr-sm-2" type="search" placeholder="Search Course..." aria-label="Search">
+            <button class="btn btn-info my-2 my-sm-0" type="submit">Search</button>
+        </form>
+    </div>
+</nav>
+    <!-- 2. Slide body -->
+    <div class="jumbotron jumbotron-fluid bg-info text-white" style="min-height: 50vh; margin-top: 56px; padding-bottom: 0;">
+    <div class="container text-left">
+        <div class="row align-items-start">
+            <div class="col-lg-6 pt-5">
+                <h1 class="font-weight-bold mb-2">Welcome to Ionic Course365 Learning Center</h1>
+                
+                <p class="mt-2">Ionic Course365 is an online learning and teaching marketplace with over 5000 courses and 1 million students. Instructor and expertly crafted courses, designed for the modern students and entrepreneur.</p>
+                
+                <p class="pb-3">
+                    <a class="btn btn-warning btn-lg text-dark mr-2" href="#" role="button">Browse Courses</a>
+                    
+                    <a class="btn btn-outline-light btn-lg" href="#" role="button">Become An Instructor</a>
+                </p>
+            </div>
+            
+            <div class="col-lg-6 text-center d-none d-lg-block">
+                <img src="images/ionic-207965.png" alt="Young woman smiling with books" class="img-fluid" style="max-height: 65vh; width: 100%; object-fit: contain; margin-top: -58px;">
+            </div>
+        </div>
+    </div>
+</div>
+    <!-- 3. Courses content -->
+     <div class="container-fluid pt-3 pb-5 bg-light"> 
+    <div class="container">
+        
+       <h2 class="font-weight-bold mb-4">Recommended to you</h2>
+<div id="recommended-courses" class="row mb-5">
+    </div>
+        
+        <h2 class="font-weight-bold mb-4">Most Popular</h2>
+<div id="popular-courses" class="row mb-5">
+    </div>
+
+        <h2 class="font-weight-bold mb-4">Trending</h2>
+        <div class="row">
+            <div class="col-lg-12">
+                <div id="trending-courses" class="row">
+                    </div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+    
+    <!-- 4. Footer -->
+     <div class="container mt-5 mb-5">
+    <hr>
+    <h2 class="font-weight-bold mb-3 text-info">
+        <i class="fas fa-tools"></i> Bảng Quản Lý Khóa Học
+    </h2>
+    <button type="button" class="btn btn-success mb-3" data-toggle="modal" data-target="#courseModal" id="btnAddNewCourse">
+        <i class="fas fa-plus-circle"></i> Thêm Khóa Học Mới
+    </button>
+
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="bg-primary text-white">
+            <tr>
+                <th>ID</th>
+                <th>Mã Course</th>
+                <th>Tên Khóa Học</th>
+                <th>Giá (Niêm Yết)</th>
+                <th>Level</th>
+                <th>Popular/Trending</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="courseTableBodyCrud">
+            <tr><td colspan="7" class="text-center text-muted">Đang tải dữ liệu quản lý...</td></tr>
+        </tbody>
+    </table>
+</div>
+
+
+         <footer class="bg-white text-white pt-3 pb-3">
+    <div class="container">
+        <div class="row align-items-center">
+            
+            <div class="col-md-6 text-left">
+                <p class="text-muted small mb-0">
+                    &copy; 2025 Ionic Course 365 v1.5. All Rights Reserved.
+                </p>
+            </div>
+            
+            <div class="col-md-6 text-right">
+              <a href="#" class="text-info small ml-3">Privacy</a>
+              <a href="#" class="text-info small ml-3">Terms</a>
+              <a href="#" class="text-info small ml-3">Feedback</a>
+              <a href="#" class="text-info small ml-3">Support</a>
+          </div>
+        </div>
+    </div>
+</footer>
+
+<div class="modal fade" id="courseModal" tabindex="-1" role="dialog" aria-labelledby="courseModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="courseModalLabel"></h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="courseForm">
+                    <input type="hidden" id="courseId"> <div class="form-group">
+                        <label for="courseCode">Mã Khóa Học</label>
+                        <input type="text" class="form-control" id="courseCode" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="courseName">Tên Khóa Học</label>
+                        <input type="text" class="form-control" id="courseName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="price">Giá (Niêm Yết)</label>
+                        <input type="number" class="form-control" id="price" required min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="level">Level</label>
+                        <select class="form-control" id="level" required>
+                            <option value="">Chọn Level</option>
+                            <option value="Beginner">Beginner</option>
+                            <option value="Intermediate">Intermediate</option>
+                            <option value="Advanced">Advanced</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+                <button type="submit" form="courseForm" class="btn btn-primary" id="btnSaveCourse">Lưu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="deleteConfirmModal" tabindex="-1" role="dialog" aria-labelledby="deleteConfirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-danger" id="deleteConfirmModalLabel"><i class="fas fa-exclamation-triangle"></i> Xác Nhận Xóa</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                Bạn có chắc chắn muốn xóa khóa học **<span id="deletingCourseName"></span>** (ID: <span id="deletingCourseId"></span>) không?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-danger" id="btnConfirmDelete">Xóa</button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+
+</html>

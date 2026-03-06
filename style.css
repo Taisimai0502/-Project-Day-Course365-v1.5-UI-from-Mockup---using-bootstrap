@@ -1,0 +1,165 @@
+/* ======================================= */
+/* 1. Reset và cài đặt chung */
+/* ======================================= */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+}
+
+/* Đảm bảo nội dung không bị navbar che */
+body { 
+    padding-top: 56px; 
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ======================================= */
+/* 2. Style cho Course Cards */
+/* ======================================= */
+
+.course-card {
+    border: none;
+    border-radius: 0.5rem; /* Bo góc nhẹ */
+    overflow: hidden; 
+    /* Dùng transition và box-shadow của bạn */
+    transition: transform 0.3s ease; 
+}
+
+/* Hiệu ứng hover của bạn */
+.course-card:hover {
+    transform: translateY(-5px); 
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+
+.card-img-container {
+    overflow: hidden; /* Giữ lại của bạn */
+}
+
+/* Kích thước ảnh của bạn (150px) */
+.course-card .card-img-top {
+    display: block; /* Sửa lỗi: Hiển thị ảnh thay vì ẩn nó */
+    height: 150px; 
+    width: 100%;
+    object-fit: cover; 
+}
+
+/* Định vị thẻ tag trên ảnh (của bạn) */
+.course-tags {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    width: 100%; /* Đảm bảo chiều rộng đầy đủ */
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start; /* Giúp các tag ở góc trên */
+}
+
+.course-tags .badge {
+    font-size: 0.75rem;
+    padding: 0.4em 0.6em;
+}
+
+
+/* Định dạng cho phần thân Card */
+.card-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    /* Đảm bảo chiều cao tối thiểu cho tiêu đề và mô tả */
+    min-height: 200px; 
+}
+
+.card-title {
+    font-size: 1rem; /* Kích thước nhỏ hơn một chút so với tiêu đề chính */
+    font-weight: 500;
+    color: #333;
+    /* Giới hạn 2 dòng cho tiêu đề */
+    min-height: 48px; 
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; 
+    -webkit-box-orient: vertical;
+}
+
+/* --- BỐ CỤC ĐƯỜNG KẺ NGANG VÀ THÔNG TIN DỌC --- */
+
+/* Thông tin giáo viên */
+.teacher-info {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #eee; /* Đường kẻ ngang phân tách */
+    display: flex;
+    flex-direction: column; /* Đặt thông tin theo chiều dọc */
+    align-items: flex-start; /* Căn trái */
+    min-height: 80px; /* Đảm bảo đủ không gian cho giáo viên */
+}
+
+.teacher-info img {
+    margin-bottom: 5px;
+}
+
+.teacher-info small {
+    font-size: 0.8rem;
+    color: #666 !important;
+    font-weight: 400;
+}
+
+/* Định dạng phần Giá, Thời lượng và Bookmark */
+.price-bookmark {
+    margin-top: auto; /* Đẩy xuống dưới cùng */
+    padding-top: 10px;
+    border-top: 1px solid #eee; /* Đường kẻ ngang phân tách */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end; /* Căn dưới cùng */
+    flex-wrap: wrap; /* Đảm bảo các thành phần không bị tràn */
+}
+
+.time-level {
+    order: 2; /* Đẩy xuống dưới cùng bên trái */
+    width: 100%;
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    font-size: 0.8rem;
+    color: #999 !important;
+}
+
+.price-section {
+    order: 1; /* Giữ ở trên cùng bên trái */
+    display: flex;
+    flex-direction: column; /* Hiển thị giá dọc */
+    align-items: flex-start;
+}
+
+.price-section .font-weight-bold {
+    font-size: 1.1rem; /* Giá chính */
+    color: #007bff !important; 
+    line-height: 1; /* Giảm khoảng cách dòng */
+}
+
+.price-section del {
+    font-size: 0.75rem; /* Giá cũ nhỏ hơn */
+    color: #999 !important;
+    margin-top: 2px;
+}
+
+.price-bookmark .fa-bookmark {
+    order: 3; /* Đẩy icon bookmark sang bên phải */
+    font-size: 1.2rem;
+    color: #ccc;
+    cursor: pointer;
+}
+
+/* ======================================= */
+/* 3. Bổ sung cho Bảng CRUD */
+/* ======================================= */
+
+.table-bordered th, .table-bordered td {
+    vertical-align: middle;
+}
